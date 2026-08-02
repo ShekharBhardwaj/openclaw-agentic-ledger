@@ -30,10 +30,13 @@ http://localhost:8000.
 
 ```bash
 clawhub login
-clawhub publish ./agentic-ledger --slug agentic-ledger \
+clawhub publish "$PWD/agentic-ledger" --slug agentic-ledger \
   --name "Agentic Ledger" --version 0.1.0 \
   --topics cost-tracking,budgets,observability --dry-run
 ```
+
+Note: the path must be absolute; clawhub CLI v0.23.x rejects relative
+paths with "Path must be a folder".
 
 Drop `--dry-run` when the plan looks right.
 
