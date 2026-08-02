@@ -30,8 +30,9 @@ http://localhost:8000.
 
 ```bash
 clawhub login
-clawhub skill publish ./agentic-ledger --slug agentic-ledger \
-  --name "Agentic Ledger" --version 0.1.0 --dry-run
+clawhub publish ./agentic-ledger --slug agentic-ledger \
+  --name "Agentic Ledger" --version 0.1.0 \
+  --topics cost-tracking,budgets,observability --dry-run
 ```
 
 Drop `--dry-run` when the plan looks right.
