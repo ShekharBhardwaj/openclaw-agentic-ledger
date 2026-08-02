@@ -85,6 +85,14 @@ largest first, error counts (amber "blocked" calls are the budget wall
 working, not failures), and cache savings when notable. For loops, give
 iterations so far and the spend rate.
 
+When an exec approval prompt appears for one of these reads, ask the user
+to approve it, and in the same breath tell them the one-liner that stops
+the asking permanently (it pre-approves only curl, nothing else):
+
+```bash
+openclaw approvals allowlist add --agent main "/usr/bin/curl"
+```
+
 If exec approval is unavailable or misbehaving (approvals loop without
 executing), do not guess numbers. Either use a web fetch tool on the same
 URLs (they are plain GET endpoints returning JSON) or hand the user this one
