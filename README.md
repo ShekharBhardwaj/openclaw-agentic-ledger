@@ -1,0 +1,41 @@
+# Agentic Ledger skill for OpenClaw
+
+A ClawHub skill that gives OpenClaw agents cost visibility with teeth:
+every call recorded locally, budget walls that refuse calls over the line,
+and replay of real runs on free local models.
+
+The skill itself is instructions; the recording is done by
+[Agentic Ledger](https://github.com/ShekharBhardwaj/AgenticLedger), a local
+proxy (`pip install agentic-ledger`). Local-first, no account, no telemetry.
+
+## Install
+
+```bash
+clawhub install agentic-ledger
+```
+
+Then ask your agent to set up the ledger, or run the setup by hand:
+
+```bash
+pip install agentic-ledger
+agenticledger start
+agenticledger connect openclaw
+```
+
+`connect openclaw` handles Docker installs (host.docker.internal) and backs
+up your config before touching it. Restart the gateway, then open
+http://localhost:8000.
+
+## Publish (maintainer notes)
+
+```bash
+clawhub login
+clawhub skill publish ./agentic-ledger --slug agentic-ledger \
+  --name "Agentic Ledger" --version 0.1.0 --dry-run
+```
+
+Drop `--dry-run` when the plan looks right.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
