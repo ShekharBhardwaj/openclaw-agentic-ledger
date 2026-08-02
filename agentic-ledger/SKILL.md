@@ -29,12 +29,13 @@ model provider's base URL at the proxy. It detects Docker installs and uses
 is the container itself. Restart the OpenClaw gateway afterwards so the new
 config loads.
 
-Then point the proxy at your model provider. The default upstream is
-OpenAI's API; if OpenClaw talks to Anthropic (the usual case), set it and
-restart the proxy, or every call bounces with a wire-format hint:
+No upstream configuration is needed: the ledger (0.8.1 and later) routes
+each call to the provider matching its wire format, so Anthropic and
+OpenAI agents both work out of the box. Only for a custom gateway or a
+pre-0.8.1 ledger, set it explicitly and restart:
 
 ```bash
-agenticledger config set proxy.upstream_url https://api.anthropic.com
+agenticledger config set proxy.upstream_url <your provider or gateway URL>
 agenticledger stop && agenticledger start
 ```
 
