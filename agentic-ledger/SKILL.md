@@ -29,12 +29,26 @@ model provider's base URL at the proxy. It detects Docker installs and uses
 is the container itself. Restart the OpenClaw gateway afterwards so the new
 config loads.
 
-Verify: `curl -s http://localhost:8000/health` should answer, and after the
-agent's next message, `curl -s http://localhost:8000/api/sessions` should
-show a session. The dashboard lives at http://localhost:8000.
+Verify: the ledger's `/health` should answer (see "Finding the ledger's
+address" below), and after the agent's next message `$LEDGER/api/sessions`
+should show a session. The dashboard lives at http://localhost:8000 in the
+host's browser.
 
 The ledger never stores the provider API key. OpenClaw keeps its own
 credentials; the proxy forwards them per call.
+
+## Finding the ledger's address
+
+On a bare install the ledger is at `http://localhost:8000`. Inside Docker,
+`localhost` is the container itself, so the ledger is at
+`http://host.docker.internal:8000`. Test with `/health` and use whichever
+answers:
+
+```bash
+curl -s -m 3 http://localhost:8000/health || curl -s -m 3 http://host.docker.internal:8000/health
+```
+
+Use the address that worked as LEDGER in everything below.
 
 ## Answering cost questions
 
@@ -42,9 +56,9 @@ When the user asks what things cost or what the agent did, read from the
 ledger, never estimate:
 
 ```bash
-curl -s "http://localhost:8000/api/reports?days=7"
-curl -s "http://localhost:8000/api/runs"
-curl -s "http://localhost:8000/api/sessions"
+curl -s "$LEDGER/api/reports?days=7"
+curl -s "$LEDGER/api/runs"
+curl -s "$LEDGER/api/sessions"
 ```
 
 If an access key is configured, add
@@ -73,6 +87,7 @@ is a hard stop, not an alert.
 The dashboard can re-run a captured session or a whole run on another model,
 including a free local one (LM Studio or any OpenAI-style server), and grade
 the result: how many moments matched, which fumbled, and cost totalled both
-ways. Point the user at http://localhost:8000, pick the run, choose Replay.
+ways. Point the user at http://localhost:8000 in their browser, pick the
+run, choose Replay.
 Useful before switching models: see whether the cheap model would have
 survived the actual workload, not a benchmark.
