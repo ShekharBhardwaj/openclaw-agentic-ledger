@@ -29,6 +29,22 @@ model provider's base URL at the proxy. It detects Docker installs and uses
 is the container itself. Restart the OpenClaw gateway afterwards so the new
 config loads.
 
+Then point the proxy at your model provider. The default upstream is
+OpenAI's API; if OpenClaw talks to Anthropic (the usual case), set it and
+restart the proxy, or every call bounces with a wire-format hint:
+
+```bash
+agenticledger config set proxy.upstream_url https://api.anthropic.com
+agenticledger stop && agenticledger start
+```
+
+Optional but recommended so cost questions run without an approval prompt
+each time (this is what the ledger reads need; it pre-approves only curl):
+
+```bash
+openclaw approvals allowlist add --agent main "/usr/bin/curl"
+```
+
 Verify: the ledger's `/health` should answer (see "Finding the ledger's
 address" below), and after the agent's next message `$LEDGER/api/sessions`
 should show a session. The dashboard lives at http://localhost:8000 in the
