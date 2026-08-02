@@ -23,6 +23,9 @@ agenticledger start
 agenticledger connect openclaw
 ```
 
+If `agenticledger` is not on PATH after the install, it lives inside the
+virtualenv you installed into: run it as `<venv>/bin/agenticledger`.
+
 `connect openclaw` finds the OpenClaw config, backs it up, and points the
 model provider's base URL at the proxy. It detects Docker installs and uses
 `host.docker.internal` automatically, because `localhost` inside a container
