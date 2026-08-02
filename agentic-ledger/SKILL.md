@@ -112,6 +112,14 @@ agenticledger config set budgets.daily 5.00
 agenticledger config set budgets.session 1.00
 ```
 
+On OpenClaw setups, also set the refusal status to 402. OpenClaw reads a
+429 as a rate limit and retries it over and over (observed live: one
+question became twelve wall-hits); 402 is a final no that nothing retries:
+
+```bash
+agenticledger config set budgets.status 402
+```
+
 Once a wall is hit, the proxy answers the call with a clear refusal instead
 of forwarding it, and the dashboard shows the blocked calls in amber. This
 is a hard stop, not an alert.
