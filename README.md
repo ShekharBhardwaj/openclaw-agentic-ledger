@@ -14,6 +14,15 @@ proxy (`pip install agentic-ledger`). Local-first, no account, no telemetry.
 clawhub install agentic-ledger
 ```
 
+If OpenClaw runs in Docker and this fails with
+`ENOENT ... mkdir '/home/node'`, clawhub is trying to use the container's
+path on your host. Install to the host side of the mount instead; the
+container sees it automatically:
+
+```bash
+clawhub --workdir ~/.openclaw/workspace install agentic-ledger
+```
+
 Then ask your agent to set up the ledger, or run the setup by hand:
 
 ```bash
