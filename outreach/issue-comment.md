@@ -13,6 +13,10 @@ core changes needed, which matches where this issue ended up.
 clawhub install agentic-ledger
 ```
 
+(Docker installs: if that errors with `mkdir '/home/node'`, use
+`clawhub --workdir ~/.openclaw/workspace install agentic-ledger`; the
+container picks it up through the mount.)
+
 It wires OpenClaw through a small local proxy (Docker installs handled,
 config backed up first) and gives you:
 
