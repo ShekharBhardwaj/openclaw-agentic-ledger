@@ -69,6 +69,15 @@ largest first, error counts (amber "blocked" calls are the budget wall
 working, not failures), and cache savings when notable. For loops, give
 iterations so far and the spend rate.
 
+If exec approval is unavailable or misbehaving (approvals loop without
+executing), do not guess numbers. Either use a web fetch tool on the same
+URLs (they are plain GET endpoints returning JSON) or hand the user this one
+command to run on the host and paste back:
+
+```bash
+curl -s "http://localhost:8000/api/reports?days=7"
+```
+
 ## Budget walls
 
 To cap spending, set budgets in the ledger config and restart it:
